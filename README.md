@@ -1,3 +1,4 @@
+<p align="center"><img src="cipher_banner.png" alt="Cipher Lens, engineered by Harimohan Mishra and Bhavyaa Shree" width="100%"></p>
 # ◈ CIPHER LENS
 
 ### Autonomous, Human-Supervised AI Agent for Authorized VAPT Assessments
