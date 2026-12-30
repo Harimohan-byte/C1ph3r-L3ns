@@ -344,6 +344,7 @@ CIPHER_LENS/
 This project is released under the **MIT License**. See [LICENSE](LICENSE) for full details.
 
 ---
+<p align="center"><img src="signature.svg" alt="Engineered by Harimohan Mishra" width="100%"></p>
 
 <div align="center">
   <sub>Built with precision for authorized security auditing. ◈ CIPHER LENS</sub><br>
