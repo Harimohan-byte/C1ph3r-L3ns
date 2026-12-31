@@ -1,7 +1,7 @@
 <p align="center"><img src="cipher_banner.png" alt="Cipher Lens, engineered by Harimohan Mishra and Bhavyaa Shree" width="100%"></p>
 # ◈ CIPHER LENS
 
-### Autonomous, Human-Supervised AI Agent for Authorized VAPT Assessments
+### AI-Assisted, Human-Supervised Agent for Authorized VAPT Assessments
 
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
@@ -42,9 +42,9 @@
 
 ## ◈ Overview
 
-**CIPHER LENS** is an autonomous, **conversational AI VAPT security assistant (Cyphy)** engineered for authorized Vulnerability Assessment and Penetration Testing. Rebuilt with a sleek, dark cyberpunk glass interface, Cipher-Lens transforms natural language security queries into scoped assessment proposals, automated tool dispatches, and live finding correlations—keeping a human security expert firmly in control of every offensive decision.
+**CIPHER LENS** is an AI-assisted, **conversational VAPT security assistant (Cyphy)** engineered for authorized Vulnerability Assessment and Penetration Testing. Rebuilt with a sleek, dark cyberpunk glass interface, Cipher-Lens transforms natural language security queries into scoped assessment proposals, automated tool dispatches, and live finding correlations—keeping a human security expert firmly in control of every offensive decision.
 
-Every active action is strictly governed by a mandatory **human-in-the-loop approval gate**, bounded by attested scope limits, and permanently logged in an immutable cryptographic audit ledger. The final deliverable is an executive, client-ready VAPT PDF report featuring SHA-256 evidence verification and a forensic QR integrity seal.
+Every active action is strictly governed by a mandatory **human-in-the-loop approval gate**, bounded by attested scope limits, and logged in an append-only audit ledger. The final deliverable is an executive, client-ready VAPT PDF report featuring SHA-256 evidence verification and a forensic QR integrity seal.
 
 <div align="center">
   <img src="assets/registration_flow.gif" alt="Cipher-Lens Conversational AI VAPT Assistant" width="850">
@@ -58,6 +58,8 @@ Every active action is strictly governed by a mandatory **human-in-the-loop appr
 - **Adaptive AI Planning (Not a Static Checklist):**  
   Traditional vulnerability scanners blast pre-configured scripts regardless of whether a service exists. Cipher-Lens's LLM planning engine (with dual Google Gemini slots and deterministic local fallback) inspects previous scanner findings in real time to propose targeted next steps—pivoting dynamically from network port discovery to web server checks, endpoint spidering, and authenticated active validation.  
   *For example:* Once Nmap identifies an open port running an active Apache httpd service, the planning engine pivots to propose a targeted Nikto web configuration scan next rather than blindly re-running network discovery. Once the web attack surface is confirmed, it subsequently proposes an OWASP ZAP spider crawl to map endpoints before recommending active validation—mirroring the systematic decision hierarchy of an experienced penetration tester.
+- **Conversational Assistant (Cyphy):**  
+  Researchers can talk to Cyphy in natural language. Besides proposing scans, it replies to greetings and questions about itself, and gives strategic advice on what to test next, grounded in the authorized scope and reconnaissance evidence. Without an LLM API key, it answers from built-in rule-based responses.
 - **Mandatory Human-in-the-Loop Validation Gate:**  
   Autonomous exploitation is strictly forbidden. Active or intrusive validation (such as OWASP ZAP active attacks or payload injection) is blocked by safety policy until an authorized human analyst reviews the target, enters an evidence-linked rationale, and grants an auditable approval token.
 - **Unified 5-Tool Intelligence:**  
@@ -71,8 +73,8 @@ Every active action is strictly governed by a mandatory **human-in-the-loop appr
   - **$\text{Corroboration Bonus}$**: $+0.5$ when the same finding is independently detected and corroborated across $>1$ security tool.
 - **Runs With Zero API Cost & Full Offline Resilience:**  
   Operates completely offline without requiring commercial API credits. If no LLM API keys are configured, Cipher-Lens seamlessly activates an internal, deterministic rule-based planning engine. Scanner findings extract native CVE, CWE, and CVSS metadata locally without external API queries.
-- **Immutable Forensic Audit Trail:**  
-  Every scope registration, AI proposal gate, scan dispatch, analyst approval decision, and raw evidence SHA-256 hash is permanently recorded in an append-only SQLite audit log.
+- **Append-Only Audit Trail:**  
+  Every scope registration, AI proposal gate, scan dispatch, analyst approval decision, and raw evidence SHA-256 hash is recorded in an append-only SQLite audit log. A lab reset clears it for fresh demonstrations.
 - **Client-Ready Executive VAPT PDF Report:**  
   Compiles a publication-grade PDF report featuring 4-chip bento executive metrics, finding cards with colored severity bars, prioritized remediation roadmaps (P1–P3), recorded analyst approvals, an **Appendix A** raw artifact evidence register, and an **Appendix B** cryptographic QR integrity seal.
 
@@ -158,14 +160,14 @@ Active validation requests (such as ZAP active scans) remain blocked until an au
 </div>
 
 ### Step 4: Evidence Ingestion & Cryptographic Verification
-Scanners run in non-shell subprocesses or REST API sessions. Raw outputs (XML, JSON) are hashed with SHA-256 prior to persistence, ensuring an unalterable chain of custody.
+Scanners run in non-shell subprocesses or REST API sessions. Raw outputs (XML, JSON) are hashed with SHA-256 prior to persistence, so later changes to an artifact can be detected.
 
 
 ### Step 5: Correlation, Enrichment & Prioritization
 Findings across tools and endpoints are consolidated into single root causes, enriched with CWE definitions and OWASP Top 10 categories, and scored using a deterministic formula (0.0 to 10.0).
 
 ### Step 6: One-Click VAPT PDF Report Generation
-Generate an executive, client-ready PDF report featuring executive metrics, prioritized remediation roadmaps, recorded human approvals, and an immutable evidence register.
+Generate an executive, client-ready PDF report featuring executive metrics, prioritized remediation roadmaps, recorded human approvals, and a hashed evidence register.
 
 <div align="center">
   <img src="assets/vapt_report.png" alt="Executive VAPT Posture Report & PDF Export" width="800">
@@ -193,9 +195,9 @@ Generate an executive, client-ready PDF report featuring executive metrics, prio
     choco install nmap nikto
     ```
 - **OWASP ZAP Daemon:**  
-  Start ZAP in headless daemon mode:
+  Start ZAP in headless daemon mode, listening only on your own machine (the API key is disabled, so never expose this port):
   ```bash
-  ./zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config api.addrs.addr.name=".*" -config api.addrs.addr.regex=true
+  ./zap.sh -daemon -host 127.0.0.1 -port 8080 -config api.disablekey=true
   ```
 
 ---
@@ -294,8 +296,8 @@ Expected output:
 > 
 > The platform enforces security safety controls at the architectural level:
 > 1. **Boundary Enforcement:** All network scans are validated against the attested target and port ranges. Any out-of-scope target is blocked before execution.
-> 2. **Zero Autonomous Exploitation:** Active or potentially intrusive tests require explicit human authorization with cryptographic decision logging.
-> 3. **Immutable Audit Ledger:** Every action, decision rationale, and scanner execution is permanently recorded.
+> 2. **Zero Autonomous Exploitation:** Active or potentially intrusive tests require explicit human authorization with logged decisions.
+> 3. **Audit Ledger:** Every action, decision rationale, and scanner execution is recorded in an append-only log.
 
 ---
 
